@@ -1,12 +1,71 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>tehsu</title><link>/</link><description>Recent content on tehsu</description><generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Sat, 24 Jun 2023 09:07:12 -0500</lastBuildDate><atom:link href="/index.xml" rel="self" type="application/rss+xml"/><item><title>Debian-based CloudImage</title><link>/posts/ubuntu-cloudimage/</link><pubDate>Sat, 24 Jun 2023 09:07:12 -0500</pubDate><guid>/posts/ubuntu-cloudimage/</guid><description>Most people that know me, know that I don&amp;rsquo;t usually use Ubuntu for most of my projects, but here it seems it&amp;rsquo;s best to use Ubuntu or a Debian variant for ease/compatibility sake. I will be using Debian 11. I am using the genericcloud version as it&amp;rsquo;s best for cloud-init and smaller in size for use with virtualized environments.
-At the time of writing this, the image is below. https://cloud.debian.org/images/cloud/bookworm/20230612-1409/debian-12-genericcloud-amd64-20230612-1409.qcow2</description></item><item><title>Replace A Failed Disk In A MD Raid (RAID1)</title><link>/posts/replace-failed-mdraid/</link><pubDate>Sun, 26 Jun 2022 18:19:07 -0500</pubDate><guid>/posts/replace-failed-mdraid/</guid><description>This post will cover how to replace a failed disk in a MD RAID1.
-Mark the disk failed mdadm --manage /dev/md0 --fail /dev/sdb1 Verify that this disk has been marked as failed. # cat /proc/mdstat Personalities : [linear] [multipath] [raid0] [raid1] [raid5] [raid4] [raid6] [raid10] md0 : active raid1 sda1[0] sdb1[2](F) 976773168 blocks [2/1] [U_] Remove the disk from the RAID mdadm --manage /dev/md0 --remove /dev/sdb1 Copy the partition sfdisk -d /dev/sda | sfdisk /dev/sdb Add the disk to the RAID mdadm --manage /dev/md0 --add /dev/sdb1 Verify!</description></item><item><title>mdraid and how to fix the superblock</title><link>/posts/mdraid-fix-superblock/</link><pubDate>Sun, 26 Jun 2022 17:44:14 -0500</pubDate><guid>/posts/mdraid-fix-superblock/</guid><description>If you’re using a disk that has been part of a RAID and you can’t find the dev device after a re-format &amp;amp; re-partition then it may need to have it’s superblock erased.
-How To Check The Super Block Using Mdadm By running the following command, you can see that it is still apart of a raid, even after a format and erasing all the partitions.
-mdadm -Evvv /dev/sda /dev/sda: Magic : xxxx Version : 1.</description></item><item><title>Automate MySQL Backups using Docker</title><link>/posts/docker-mysql-backup/</link><pubDate>Sun, 26 Jun 2022 17:43:37 -0500</pubDate><guid>/posts/docker-mysql-backup/</guid><description>We’re able to backup our MySQL or MariaDB databases on a schedule using the following docker image
-https://github.com/tehsu/docker-backup-mysql</description></item><item><title>"INVALID OR CORRUPTED PACKAGE (PGP SIGNATURE)" FIX IN ARCH</title><link>/posts/fix-arch-corrupt/</link><pubDate>Sat, 18 Jun 2022 02:00:20 -0500</pubDate><guid>/posts/fix-arch-corrupt/</guid><description>Sometimes I get an error like such, “error: failed to commit transaction (invalid or corrupted package)” in Arch Linux when updating a package, recently it was cdrtools causing my pain.
-To fix this, run the following, sudo pacman -S archlinux-keyring</description></item><item><title>Install Proxmox Without IPMI (OVH)</title><link>/posts/proxmox-without-ipmi/</link><pubDate>Sun, 27 Feb 2022 05:34:09 -0600</pubDate><guid>/posts/proxmox-without-ipmi/</guid><description>** This still works but OVH now supports free IPMI on their SyS line.
-Usually you have the option to use IPMI and install your own OS on the Dedi that you ordered. With SoYouStart, that option cost money, about 30 dollars a day. So, in this we’ll go over how to install proxmox 6/7 using kvm.
-The first step is to go to the SYS console and reboot the server into rescue mode.</description></item><item><title>Automated Postgres Backups using Docker</title><link>/posts/postgres-docker-backups/</link><pubDate>Sun, 27 Feb 2022 04:37:49 -0600</pubDate><guid>/posts/postgres-docker-backups/</guid><description>This section we’ll go over running backups for postgres running in docker.
-A few things, since I am running rclone as the backend for the filesystem here, we can’t do hardlinks.
-My docker image here, https://hub.docker.com/r/tehsu/docker-postgres-backup-local is built with a cp rather than a symlink.
-I plan to add checks to see if hardlinks are available, if they are then we’d continue to use symlinks otherwise we’d need to copy the file.</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>teh.su</title><link>https://teh.su/</link><description>Recent content on teh.su</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Sat, 24 Jun 2023 09:07:12 -0500</lastBuildDate><atom:link href="https://teh.su/index.xml" rel="self" type="application/rss+xml"/><item><title>Debian-based CloudImage</title><link>https://teh.su/posts/ubuntu-cloudimage/</link><pubDate>Sat, 24 Jun 2023 09:07:12 -0500</pubDate><guid>https://teh.su/posts/ubuntu-cloudimage/</guid><description>&lt;p&gt;Most people that know me, know that I don&amp;rsquo;t usually use Ubuntu for most of my projects, but here it seems it&amp;rsquo;s best to use Ubuntu or a Debian variant for ease/compatibility sake. I will be using Debian 11. I am using the genericcloud version as it&amp;rsquo;s best for cloud-init and smaller in size for use with virtualized environments.&lt;/p&gt;
+&lt;p&gt;At the time of writing this, the image is below.
+&lt;a href="https://cloud.debian.org/images/cloud/bookworm/20230612-1409/debian-12-genericcloud-amd64-20230612-1409.qcow2"&gt;https://cloud.debian.org/images/cloud/bookworm/20230612-1409/debian-12-genericcloud-amd64-20230612-1409.qcow2&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;So let&amp;rsquo;s start by creating a base template&lt;/p&gt;</description></item><item><title>Replace A Failed Disk In A MD Raid (RAID1)</title><link>https://teh.su/posts/replace-failed-mdraid/</link><pubDate>Sun, 26 Jun 2022 18:19:07 -0500</pubDate><guid>https://teh.su/posts/replace-failed-mdraid/</guid><description>&lt;p&gt;This post will cover how to replace a &lt;em&gt;failed&lt;/em&gt; disk in a MD RAID1.&lt;/p&gt;
+&lt;h1 id="mark-the-disk-failed"&gt;Mark the disk failed&lt;/h1&gt;
+&lt;pre&gt;&lt;code&gt;mdadm --manage /dev/md0 --fail /dev/sdb1
+Verify that this disk has been marked as failed.
+
+ # cat /proc/mdstat
+ Personalities : [linear] [multipath] [raid0] [raid1] [raid5] [raid4] [raid6] [raid10]
+ md0 : active raid1 sda1[0] sdb1[2](F)
+ 976773168 blocks [2/1] [U_]
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h1 id="remove-the-disk-from-the-raid"&gt;Remove the disk from the RAID&lt;/h1&gt;
+&lt;pre&gt;&lt;code&gt;mdadm --manage /dev/md0 --remove /dev/sdb1
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h1 id="copy-the-partition"&gt;Copy the partition&lt;/h1&gt;
+&lt;pre&gt;&lt;code&gt;sfdisk -d /dev/sda | sfdisk /dev/sdb
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h1 id="add-the-disk-to-the-raid"&gt;Add the disk to the RAID&lt;/h1&gt;
+&lt;pre&gt;&lt;code&gt;mdadm --manage /dev/md0 --add /dev/sdb1
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h1 id="verify"&gt;Verify!&lt;/h1&gt;
+&lt;pre&gt;&lt;code&gt;watch cat /proc/mdstat
+&lt;/code&gt;&lt;/pre&gt;</description></item><item><title>mdraid and how to fix the superblock</title><link>https://teh.su/posts/mdraid-fix-superblock/</link><pubDate>Sun, 26 Jun 2022 17:44:14 -0500</pubDate><guid>https://teh.su/posts/mdraid-fix-superblock/</guid><description>&lt;p&gt;If you’re using a disk that has been part of a RAID and you can’t find the dev device after a re-format &amp;amp; re-partition then it may need to have it’s superblock erased.&lt;/p&gt;
+&lt;h1 id="how-to-check-the-super-block-using-mdadm"&gt;How To Check The Super Block Using Mdadm&lt;/h1&gt;
+&lt;p&gt;By running the following command, you can see that it is still apart of a raid, even after a format and erasing all the partitions.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;mdadm -Evvv /dev/sda
+
+/dev/sda:
+ Magic : xxxx
+ Version : 1.2
+ Feature Map : 0x1
+ Array UUID : xxxx
+ Name : node1:0
+Creation Time : Wed Jul 31 22:26:03 2019
+ Raid Level : raid1
+Raid Devices : 2
+
+Avail Dev Size : 488132976 (232.76 GiB 249.92 GB)
+ Array Size : 234297344 (223.44 GiB 239.92 GB)
+Used Dev Size : 468594688 (223.44 GiB 239.92 GB)
+ Data Offset : 264192 sectors
+Super Offset : 8 sectors
+Unused Space : before=264112 sectors, after=19538288 sectors
+ State : clean
+ Device UUID : xxxx
+
+Internal Bitmap : 8 sectors from superblock
+ Update Time : Sun Jun 26 10:49:28 2022
+Bad Block Log : 512 entries available at offset 16 sectors
+ Checksum : e379e3b5 - correct
+ Events : 67497329
+
+
+Device Role : Active device 1
+Array State : AA ('A' == active, '.' == missing, 'R' == replacing)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h1 id="how-to-fix-it"&gt;How To Fix It?&lt;/h1&gt;
+&lt;p&gt;You can run the following command against the entire disk and zero out the superblock, above, you can see that there is a raid set against the disk. Once we run the fix you’ll see my output, the raid is gone.&lt;/p&gt;</description></item><item><title>Automate MySQL Backups using Docker</title><link>https://teh.su/posts/docker-mysql-backup/</link><pubDate>Sun, 26 Jun 2022 17:43:37 -0500</pubDate><guid>https://teh.su/posts/docker-mysql-backup/</guid><description>&lt;p&gt;We’re able to backup our MySQL or MariaDB databases on a schedule using the following docker image&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;https://github.com/tehsu/docker-backup-mysql
+&lt;/code&gt;&lt;/pre&gt;</description></item><item><title>"INVALID OR CORRUPTED PACKAGE (PGP SIGNATURE)" FIX IN ARCH</title><link>https://teh.su/posts/fix-arch-corrupt/</link><pubDate>Sat, 18 Jun 2022 02:00:20 -0500</pubDate><guid>https://teh.su/posts/fix-arch-corrupt/</guid><description>&lt;p&gt;Sometimes I get an error like such, “error: failed to commit transaction
+(invalid or corrupted package)” in Arch Linux when updating a package,
+recently it was cdrtools causing my pain.&lt;/p&gt;
+&lt;p&gt;To fix this, run the following,
+sudo pacman -S archlinux-keyring&lt;/p&gt;</description></item><item><title>Install Proxmox Without IPMI (OVH)</title><link>https://teh.su/posts/proxmox-without-ipmi/</link><pubDate>Sun, 27 Feb 2022 05:34:09 -0600</pubDate><guid>https://teh.su/posts/proxmox-without-ipmi/</guid><description>&lt;p&gt;** This still works but OVH now supports free IPMI on their SyS line.&lt;/p&gt;
+&lt;p&gt;Usually you have the option to use IPMI and install your own OS on the Dedi that you ordered. With SoYouStart, that option cost money, about 30 dollars a day. So, in this we’ll go over how to install proxmox 6/7 using kvm.&lt;/p&gt;
+&lt;p&gt;The first step is to go to the SYS console and reboot the server into rescue mode. Once it is booted, you’ll receive the temp credentials which you can use to get root access to the machine.&lt;/p&gt;</description></item><item><title>Automated Postgres Backups using Docker</title><link>https://teh.su/posts/postgres-docker-backups/</link><pubDate>Sun, 27 Feb 2022 04:37:49 -0600</pubDate><guid>https://teh.su/posts/postgres-docker-backups/</guid><description>&lt;p&gt;This section we’ll go over running backups for postgres running in docker.&lt;/p&gt;
+&lt;p&gt;A few things, since I am running rclone as the backend for the filesystem here, we can’t do hardlinks.&lt;/p&gt;
+&lt;p&gt;My docker image here, &lt;a href="https://hub.docker.com/r/tehsu/docker-postgres-backup-local"&gt;https://hub.docker.com/r/tehsu/docker-postgres-backup-local&lt;/a&gt; is built with a cp rather than a symlink.&lt;/p&gt;
+&lt;p&gt;I plan to add checks to see if hardlinks are available, if they are then we’d continue to use symlinks otherwise we’d need to copy the file.&lt;/p&gt;</description></item></channel></rss>
